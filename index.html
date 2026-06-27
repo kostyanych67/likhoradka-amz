@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Криминальная Лихорадка — Калькулятор Баллов</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    boxShadow: {
+                        'neon-red': '0 0 15px rgba(239, 68, 68, 0.15)',
+                        'neon-blue': '0 0 15px rgba(59, 130, 246, 0.15)',
+                        'neon-yellow': '0 0 15px rgba(245, 158, 11, 0.15)',
+                        'neon-purple': '0 0 15px rgba(168, 85, 247, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+        }
+        .digital-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col justify-between selection:bg-red-500/30 selection:text-white">
+
+    <header class="border-b border-slate-800/80 bg-slate-950/50 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-red-600/10 border border-red-500/20 rounded-xl text-red-500">
+                    <i class="fa-solid fa-skull-crossbones text-2xl animate-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-orange-400 to-purple-500">
+                        КРИМИНАЛЬНАЯ ЛИХОРАДКА
+                    </h1>
+                    <p class="text-xs text-slate-400 font-medium">Система локального учета баллов мафий и банд</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3 bg-slate-900/90 border border-slate-800 px-4 py-2 rounded-xl text-sm">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                <span class="text-slate-300 font-medium text-xs sm:text-sm">Автосохранение активно</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 sm:px-6 lg:px-8 space-y-6">
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="lg:col-span-2 bg-slate-950/40 border border-slate-800/80 rounded-2xl p-5 backdrop-blur-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-md font-bold text-slate-200 tracking-wide flex items-center gap-2">
+                            <i class="fa-solid fa-crown text-amber-500"></i> Соотношение сил фракций
+                        </h2>
+                    </div>
+                    <div class="h-4 w-full rounded-full overflow-hidden flex bg-slate-800 mb-6 border border-slate-950">
+                        <div id="bar-caucasian" class="h-full bg-red-500 transition-all duration-500" style="width: 25%"></div>
+                        <div id="bar-russian" class="h-full bg-blue-500 transition-all duration-500" style="width: 25%"></div>
+                        <div id="bar-bikers" class="h-full bg-amber-500 transition-all duration-500" style="width: 25%"></div>
+                        <div id="bar-skinheads" class="h-full bg-purple-500 transition-all duration-500" style="width: 25%"></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4" id="rankings-container">
+                    </div>
+            </div>
+
+            <div class="bg-slate-950/40 border border-slate-800/80 rounded-2xl p-5 backdrop-blur-sm flex flex-col justify-between">
+                <div>
+                    <h2 class="text-md font-bold text-slate-200 tracking-wide flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-sliders text-red-500"></i> Управление данными
+                    </h2>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                        Все набранные баллы автоматически сохраняются в вашем браузере и не пропадут при обновлении страницы.
+                    </p>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between p-3 bg-slate-900/60 rounded-xl border border-slate-800">
+                        <span class="text-xs text-slate-400">Общая сумма баллов</span>
+                        <span id="total-pool-points" class="font-mono text-lg font-bold text-emerald-400">0.0</span>
+                    </div>
+                    <button onclick="openResetModal()" class="w-full py-3 px-4 bg-red-600/15 border border-red-500/30 text-red-400 hover:bg-red-600/35 hover:text-white font-semibold rounded-xl text-sm transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-trash-can"></i> Сбросить все результаты
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+            
+            <div id="card-caucasian" class="bg-slate-950/40 border border-red-950/40 hover:border-red-500/40 shadow-neon-red rounded-2xl overflow-hidden transition-all duration-300 flex flex-col">
+                <div class="bg-gradient-to-r from-red-950/80 to-slate-950 px-5 py-4 border-b border-red-900/20 flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)]"></span>
+                        <h3 class="font-black text-sm uppercase tracking-wider text-red-400">Кавказская Мафия</h3>
+                    </div>
+                </div>
+                <div class="p-5 flex-grow flex flex-col justify-between space-y-5">
+                    <div class="text-center py-4 bg-red-950/10 rounded-xl border border-red-950/30">
+                        <span class="text-xs text-red-400/80 font-semibold tracking-wider uppercase block mb-1">Баллы</span>
+                        <div id="score-caucasian" class="digital-font text-5xl font-extrabold text-red-500 tracking-tight">0.0</div>
+                    </div>
+                    <div class="bg-slate-900/80 p-1.5 rounded-xl border border-slate-800 flex">
+                        <button onclick="setMode('caucasian', 'add')" id="mode-add-caucasian" class="flex-1 py-1.5 text-xs font-bold rounded-lg transition-all bg-red-600 text-white shadow-sm">Добавить</button>
+                        <button onclick="setMode('caucasian', 'sub')" id="mode-sub-caucasian" class="flex-1 py-1.5 text-xs font-bold rounded-lg transition-all text-slate-400 hover:text-slate-200">Вычесть</button>
+                    </div>
+                    <div>
+                        <div class="grid grid-cols-4 gap-1.5 text-xs font-mono" id="btns-caucasian"></div>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="number" step="0.1" id="input-caucasian" placeholder="Своё число" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-red-500/60 font-mono text-slate-200">
+                        <button onclick="applyCustomPoints('caucasian')" class="bg-red-600/20 border border-red-500/30 hover:bg-red-600/40 text-red-300 px-4 py-2 rounded-xl text-sm font-semibold transition-all">OK</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="card-russian" class="bg-slate-950/40 border border-blue-950/40 hover:border-blue-500/40 shadow-neon-blue rounded-2xl overflow-hidden transition-all duration-300 flex flex-col">
+                <div class="bg-gradient-to-r from-blue-950/80 to-slate-950 px-5 py-4 border-b border-blue-900/20 flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.8)]"></span>
+                        <h3 class="font-black text-sm uppercase tracking-wider text-blue-400">Русская Мафия</h3>
+                    </div>
+                </div>
+                <div class="p-5 flex-grow flex flex-col justify-between space-y-5">
+                    <div class="text-center py-4 bg-blue-950/10 rounded-xl border border-blue-950/30">
+                        <span class="text-xs text-blue-400/80 font-semibold tracking-wider uppercase block mb-1">Баллы</span>
+                        <div id="score-russian" class="digital-font text-5xl font-extrabold text-blue-500 tracking-tight">0.0</div>
+                    </div>
+                    <div class="bg-slate-900/80 p-1.5 rounded-xl border border-slate-800 flex">
+                        <button onclick="setMode('russian', 'add')" id="mode-add-russian" class="flex-1 py-1.5 text-xs font-bold rounded-lg transition-all bg-blue-600 text-white shadow-sm">Добавить</button>
+                        <button onclick="setMode('russian', 'sub')" id="mode-sub-russian" class="flex-1 py-1.5 text-xs font-bold rounded-lg transition-all text-slate-400 hover:text-slate-200">Вычесть</button>
+                    </div>
+                    <div>
+                        <div class="grid grid-cols-4 gap-1.5 text-xs font-mono" id="btns-russian"></div>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="number" step="0.1" id="input-russian" placeholder="Своё число" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-blue-500/60 font-mono text-slate-200">
+                        <button onclick="applyCustomPoints('russian')" class="bg-blue-600/20 border border-blue-500/30 hover:bg-blue-600/40 text-blue-300 px-4 py-2 rounded-xl text-sm font-semibold transition-all">OK</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="card-bikers" class="bg-slate-950/40 border border-yellow-950/40 hover:border-yellow-500/40 shadow-neon-yellow rounded-2xl overflow-hidden transition-all duration-300 flex flex-col">
+                <div class="bg-gradient-to-r from-yellow-950/80 to-slate-950 px-5 py-4 border-b border-yellow-900/20 flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.8)]"></span>
+                        <h3 class="font-black text-sm uppercase tracking-wider text-amber-400">Байкеры</h3>
+                    </div>
+                </div>
+                <div class="p-5 flex-grow flex flex-col justify-between space-y-5">
+                    <div class="text-center py-4 bg-yellow-950/10 rounded-xl border border-yellow-950/30">
+                        <span class="text-xs text-amber-400/80 font-semibold tracking-wider uppercase block mb-1">Баллы</span>
+                        <div id="score-bikers" class="digital-font text-5xl font-extrabold text-amber-500 tracking-tight">0.0</div>
+                    </div>
+                    <div class="bg-slate-900/80 p-1.5 rounded-xl border border-slate-800 flex">
+                        <button onclick="setMode('bikers', 'add')" id="mode-add-bikers" class="flex-1 py-1.5 text-xs font-bold rounded-lg transition-all bg-amber-500 text-slate-950 shadow-sm">Добавить</button>
+                        <button onclick="setMode('bikers', 'sub')" id="mode-sub-bikers" class="flex-1 py-1.5 text-xs font-bold rounded-lg transition-all text-slate-400 hover:text-slate-200">Вычесть</button>
+                    </div>
+                    <div>
+                        <div class="grid grid-cols-4 gap-1.5 text-xs font-mono" id="btns-bikers"></div>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="number" step="0.1" id="input-bikers" placeholder="Своё число" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-yellow-500/60 font-mono text-slate-200">
+                        <button onclick="applyCustomPoints('bikers')" class="bg-yellow-500/20 border border-yellow-500/30 hover:bg-yellow-500/40 text-yellow-300 px-4 py-2 rounded-xl text-sm font-semibold transition-all">OK</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="card-skinheads" class="bg-slate-950/40 border border-purple-950/40 hover:border-purple-500/40 shadow-neon-purple rounded-2xl overflow-hidden transition-all duration-300 flex flex-col">
+                <div class="bg-gradient-to-r from-purple-950/80 to-slate-950 px-5 py-4 border-b border-purple-900/20 flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-purple-500 shadow-[0_0_8px_rgba(168,85,247,0.8)]"></span>
+                        <h3 class="font-black text-sm uppercase tracking-wider text-purple-400">Скинхеды</h3>
+                    </div>
+                </div>
+                <div class="p-5 flex-grow flex flex-col justify-between space-y-5">
+                    <div class="text-center py-4 bg-purple-950/10 rounded-xl border border-purple-950/30">
+                        <span class="text-xs text-purple-400/80 font-semibold tracking-wider uppercase block mb-1">Баллы</span>
+                        <div id="score-skinheads" class="digital-font text-5xl font-extrabold text-purple-500 tracking-tight">0.0</div>
+                    </div>
+                    <div class="bg-slate-900/80 p-1.5 rounded-xl border border-slate-800 flex">
+                        <button onclick="setMode('skinheads', 'add')" id="mode-add-skinheads" class="flex-1 py-1.5 text-xs font-bold rounded-lg transition-all bg-purple-600 text-white shadow-sm">Добавить</button>
+                        <button onclick="setMode('skinheads', 'sub')" id="mode-sub-skinheads" class="flex-1 py-1.5 text-xs font-bold rounded-lg transition-all text-slate-400 hover:text-slate-200">Вычесть</button>
+                    </div>
+                    <div>
+                        <div class="grid grid-cols-4 gap-1.5 text-xs font-mono" id="btns-skinheads"></div>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="number" step="0.1" id="input-skinheads" placeholder="Своё число" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-purple-500/60 font-mono text-slate-200">
+                        <button onclick="applyCustomPoints('skinheads')" class="bg-purple-600/20 border border-purple-500/30 hover:bg-purple-600/40 text-purple-300 px-4 py-2 rounded-xl text-sm font-semibold transition-all">OK</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="bg-slate-950/40 border border-slate-800/80 rounded-2xl p-5 backdrop-blur-sm">
+            <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-3">
+                <h3 class="font-bold text-slate-200 flex items-center gap-2">
+                    <i class="fa-solid fa-list-ul text-blue-500"></i> Журнал активности
+                </h3>
+                <button onclick="clearLogs()" class="text-xs text-slate-400 hover:text-red-400 transition-colors">Очистить лог</button>
+            </div>
+            <div class="max-h-60 overflow-y-auto space-y-2 pr-1" id="logs-container"></div>
+        </div>
+
+    </main>
+
+    <div id="reset-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-slate-900 border border-slate-800 max-w-md w-full rounded-2xl p-6 shadow-2xl transform scale-95 transition-transform duration-300" id="reset-modal-content">
+            <h3 class="text-lg font-bold text-red-500 mb-2">Обнуление всех результатов</h3>
+            <p class="text-sm text-slate-300 mb-6">Вы уверены, что хотите полностью стереть текущие баллы всех фракций и очистить историю логов?</p>
+            <div class="flex justify-end gap-3">
+                <button onclick="closeResetModal()" class="px-4 py-2 bg-slate-800 text-slate-300 rounded-xl text-sm font-semibold">Отмена</button>
+                <button onclick="confirmReset()" class="px-5 py-2 bg-red-600 text-white rounded-xl text-sm font-semibold">Да, сбросить</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification-box" class="fixed bottom-6 right-6 z-50 pointer-events-none space-y-2"></div>
+
+    <script>
+        // Конфигурация шаблонов кнопок (0.5, 1, 2, 3... до 10)
+        const templateValues = [0.5, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+        let state = {
+            caucasian: { points: 0, mode: 'add' },
+            russian: { points: 0, mode: 'add' },
+            bikers: { points: 0, mode: 'add' },
+            skinheads: { points: 0, mode: 'add' },
+            logs: []
+        };
+
+        const factionsConfig = {
+            caucasian: { name: 'Кавказская Мафия', color: 'red', textClass: 'text-red-500' },
+            russian: { name: 'Русская Мафия', color: 'blue', textClass: 'text-blue-500' },
+            bikers: { name: 'Байкеры', color: 'yellow', textClass: 'text-amber-500' },
+            skinheads: { name: 'Скинхеды', color: 'purple', textClass: 'text-purple-500' }
+        };
+
+        // Загрузка сохраненных данных из localStorage
+        function loadData() {
+            const saved = localStorage.getItem('mafia_fever_scores');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    // Переносим данные, сохраняя структуру режимов
+                    Object.keys(factionsConfig).forEach(k => {
+                        if (parsed[k]) state[k].points = parsed[k].points || 0;
+                    });
+                    state.logs = parsed.logs || [];
+                } catch(e) { console.error(e); }
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('mafia_fever_scores', JSON.stringify(state));
+        }
+
+        function showNotification(message, isSuccess = true) {
+            const container = document.getElementById('notification-box');
+            const toast = document.createElement('div');
+            toast.className = `p-3 text-xs font-semibold rounded-xl border bg-slate-900 shadow-xl transition-all duration-300 transform translate-y-2 opacity-0 ${isSuccess ? 'border-emerald-500/30 text-emerald-400' : 'border-red-500/30 text-red-400'}`;
+            toast.innerText = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.remove('translate-y-2', 'opacity-0'), 10);
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+
+        window.setMode = function(factionId, mode) {
+            state[factionId].mode = mode;
+            renderUI();
+        }
+
+        window.adjustPoints = function(factionId, val) {
+            const isAdd = state[factionId].mode === 'add';
+            const finalVal = isAdd ? val : -val;
+            const currentPoints = state[factionId].points;
+
+            let newPoints = currentPoints + finalVal;
+            if (newPoints < 0) newPoints = 0;
+
+            const actualDiff = newPoints - currentPoints;
+            if (actualDiff === 0 && !isAdd) {
+                showNotification('Баллы уже на нуле!', false);
+                return;
+            }
+
+            state[factionId].points = newPoints;
+            addLog(factionId, actualDiff);
+            saveData();
+            renderUI();
+            showNotification(`Успешно изменено на ${actualDiff > 0 ? '+' : ''}${actualDiff.toFixed(1)}`);
+        }
+
+        window.applyCustomPoints = function(factionId) {
+            const input = document.getElementById(`input-${factionId}`);
+            const val = parseFloat(input.value);
+            if (isNaN(val) || val <= 0) {
+                showNotification('Введите корректное число больше 0', false);
+                return;
+            }
+            window.adjustPoints(factionId, val);
+            input.value = '';
+        }
+
+        function addLog(factionId, diff) {
+            state.logs.push({
+                time: new Date().toISOString(),
+                factionId: factionId,
+                val: diff
+            });
+            if (state.logs.length > 100) state.logs.shift();
+        }
+
+        window.clearLogs = function() {
+            state.logs = [];
+            saveData();
+            renderUI();
+            showNotification('Журнал логов очищен');
+        }
+
+        window.openResetModal = function() {
+            document.getElementById('reset-modal').classList.remove('pointer-events-none', 'opacity-0');
+            document.getElementById('reset-modal-content').classList.remove('scale-95');
+        }
+
+        window.closeResetModal = function() {
+            document.getElementById('reset-modal').classList.add('pointer-events-none', 'opacity-0');
+            document.getElementById('reset-modal-content').classList.add('scale-95');
+        }
+
+        window.confirmReset = function() {
+            Object.keys(factionsConfig).forEach(k => {
+                state[k].points = 0;
+                state[k].mode = 'add';
+            });
+            state.logs = [];
+            saveData();
+            renderUI();
+            closeResetModal();
+            showNotification('Все баллы сброшены до нуля');
+        }
+
+        function getBtnHoverClass(factionId) {
+            if (factionId === 'caucasian') return 'hover:bg-red-600/20 hover:border-red-500/40 text-red-400';
+            if (factionId === 'russian') return 'hover:bg-blue-600/20 hover:border-blue-500/40 text-blue-400';
+            if (factionId === 'bikers') return 'hover:bg-yellow-600/20 hover:border-yellow-500/40 text-amber-400';
+            if (factionId === 'skinheads') return 'hover:bg-purple-600/20 hover:border-purple-500/40 text-purple-400';
+            return '';
+        }
+
+        function renderUI() {
+            let total = 0;
+            const list = [];
+
+            Object.keys(factionsConfig).forEach(k => {
+                const points = state[k].points;
+                total += points;
+                document.getElementById(`score-${k}`).innerText = points.toFixed(1);
+
+                list.push({ id: k, points: points, name: factionsConfig[k].name, textClass: factionsConfig[k].textClass });
+
+                // Рендер кнопок быстрой вставки под текущий режим (+/-)
+                const isAdd = state[k].mode === 'add';
+                const btnContainer = document.getElementById(`btns-${k}`);
+                if (btnContainer) {
+                    btnContainer.innerHTML = '';
+                    templateValues.forEach(v => {
+                        const sign = isAdd ? '+' : '-';
+                        const hoverStyles = getBtnHoverClass(k);
+                        // Окраска кнопки "10" на две ячейки для сетки из 4 колонок
+                        const colSpan = v === 10 ? 'sm:col-span-2' : '';
+                        btnContainer.innerHTML += `
+                            <button onclick="adjustPoints('${k}', ${v})" class="py-2 rounded-lg bg-slate-900 border border-slate-800 font-bold transition-all ${hoverStyles} ${colSpan}">
+                                ${sign}${v}
+                            </button>
+                        `;
+                    });
+                }
+            });
+
+            document.getElementById('total-pool-points').innerText = total.toFixed(1);
+
+            // Отрисовка процентной полосы соотношения
+            Object.keys(factionsConfig).forEach(k => {
+                const bar = document.getElementById(`bar-${k}`);
+                if (bar) {
+                    const pct = total > 0 ? (state[k].points / total) * 100 : 25;
+                    bar.style.width = `${pct}%`;
+                }
+            });
+
+            // Обновление топа на экране
+            list.sort((a, b) => b.points - a.points);
+            const rContainer = document.getElementById('rankings-container');
+            if (rContainer) {
+                rContainer.innerHTML = '';
+                list.forEach((item, idx) => {
+                    rContainer.innerHTML += `
+                        <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800 flex flex-col justify-between">
+                            <span class="text-[10px] text-slate-500 font-bold uppercase block">#${idx + 1} Место</span>
+                            <span class="font-extrabold text-sm ${item.textClass} truncate mt-0.5 block">${item.name}</span>
+                            <span class="font-mono text-base font-bold text-slate-100 mt-1 block">${item.points.toFixed(1)} <span class="text-xs text-slate-500">Б</span></span>
+                        </div>
+                    `;
+                });
+            }
+
+            // Рендер истории логов
+            const lContainer = document.getElementById('logs-container');
+            if (lContainer) {
+                if (state.logs.length === 0) {
+                    lContainer.innerHTML = `<div class="text-center py-6 text-slate-500 text-xs">Лог пуст. Начните начисление баллов.</div>`;
+                } else {
+                    lContainer.innerHTML = '';
+                    [...state.logs].reverse().forEach(log => {
+                        const timeStr = new Date(log.time).toLocaleTimeString('ru-RU');
+                        const faction = factionsConfig[log.factionId];
+                        const valStyle = log.val >= 0 ? 'text-emerald-400' : 'text-rose-400';
+                        lContainer.innerHTML += `
+                            <div class="flex items-center justify-between p-2 bg-slate-900/40 border border-slate-800/60 rounded-lg text-xs">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-slate-500 font-mono">${timeStr}</span>
+                                    <span class="font-semibold ${faction.textClass}">${faction.name}</span>
+                                </div>
+                                <span class="font-mono font-bold ${valStyle}">${log.val >= 0 ? '+' : ''}${log.val.toFixed(1)}</span>
+                            </div>
+                        `;
+                    });
+                }
+            }
+        }
+
+        // Старт системы
+        window.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            renderUI();
+        });
+    </script>
+</body>
+</html>
